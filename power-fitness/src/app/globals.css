@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* ============================================================
+   POWER FITNESS GYM - PREMIUM THEME TOKENS
+   ============================================================ */
+
+@theme inline {
+  /* Brand palette */
+  --color-ink: #050505;
+  --color-onyx: #0a0a0c;
+  --color-graphite: #111114;
+  --color-steel: #1a1a1f;
+  --color-silver: #c8c8d0;
+  --color-bone: #f4f4f6;
+
+  /* Neon */
+  --color-neon-red: #ff0033;
+  --color-neon-red-2: #ff2d55;
+  --color-neon-blue: #00e5ff;
+  --color-neon-blue-2: #2563ff;
+  --color-neon-yellow: #f8ff2a;
+
+  /* Aliases used by the body baseline */
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-bone);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  /* Custom animations exposed as utilities */
+  --animate-pulse-slow: pulse-slow 3.4s ease-in-out infinite;
+  --animate-glow: glow 2.4s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 30s linear infinite;
+  --animate-shine: shine 3s linear infinite;
+  --animate-grid-pan: grid-pan 18s linear infinite;
+  --animate-flicker: flicker 4s steps(4, end) infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-energy-bar: energy-bar 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes glow {
+  0% { filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.4)); }
+  100% { filter: drop-shadow(0 0 24px rgba(255, 0, 51, 0.95)); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes grid-pan {
+  0% { background-position: 0 0; }
+  100% { background-position: 80px 80px; }
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.45; }
+}
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(28px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes energy-bar {
+  0% { transform: scaleX(0.2); }
+  50% { transform: scaleX(1); }
+  100% { transform: scaleX(0.6); }
+}
+
+/* ============================================================
+   GLOBAL BASELINE
+   ============================================================ */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #050505;
+}
+
+html, body {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 800px at 80% -10%, rgba(255, 0, 51, 0.10), transparent 60%),
+    radial-gradient(1000px 700px at -10% 20%, rgba(0, 229, 255, 0.07), transparent 55%),
+    #050505;
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 0, 51, 0.45);
+  color: #fff;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff0033, #2563ff);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff2d55, #00e5ff);
+}
+
+/* ============================================================
+   REUSABLE UTILITIES
+   ============================================================ */
+
+.font-display {
+  font-family: var(--font-display), "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.text-gradient-fire {
+  background: linear-gradient(120deg, #ff0033 0%, #ff7a00 50%, #ffd000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-ice {
+  background: linear-gradient(120deg, #00e5ff 0%, #2563ff 60%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-steel {
+  background: linear-gradient(180deg, #ffffff 0%, #c8c8d0 60%, #6b6b78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.glass-dark {
+  background: linear-gradient(180deg, rgba(10,10,12,0.85), rgba(10,10,12,0.65));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.carbon-fiber {
+  background-color: #0a0a0c;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.04) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: var(--animate-grid-pan);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+.glow-red {
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 51, 0.5),
+    0 8px 32px -4px rgba(255, 0, 51, 0.45),
+    inset 0 0 24px rgba(255, 0, 51, 0.18);
+}
+
+.glow-blue {
+  box-shadow:
+    0 0 0 1px rgba(0, 229, 255, 0.4),
+    0 8px 32px -4px rgba(0, 229, 255, 0.35),
+    inset 0 0 24px rgba(0, 229, 255, 0.15);
+}
+
+.btn-fire {
+  position: relative;
+  background: linear-gradient(135deg, #ff0033 0%, #ff2d55 60%, #ff6a00 100%);
+  color: white;
+  box-shadow:
+    0 10px 30px -8px rgba(255, 0, 51, 0.6),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.btn-fire::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #ff5577, #ff0033, #ff8a00);
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0.6;
+  transition: opacity .3s;
+}
+
+.btn-fire:hover::before { opacity: 1; }
+
+.btn-ice {
+  background: linear-gradient(135deg, #001a33 0%, #003366 60%, #00e5ff 100%);
+  color: white;
+  box-shadow:
+    0 10px 30px -8px rgba(0, 229, 255, 0.55),
+    inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.04);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.32);
+}
+
+.shine-border {
+  position: relative;
+  background:
+    linear-gradient(#0a0a0c, #0a0a0c) padding-box,
+    linear-gradient(135deg, rgba(255,0,51,0.7), rgba(0,229,255,0.6), rgba(255,0,51,0.7)) border-box;
+  border: 1px solid transparent;
+  background-size: 100% 100%, 200% 200%;
+  animation: shine 6s linear infinite;
+}
+
+.shine-text {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.55) 0%,
+    rgba(255,255,255,1) 45%,
+    rgba(255,255,255,0.55) 55%,
+    rgba(255,255,255,0.55) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,0,51,0.5) 25%, rgba(0,229,255,0.5) 75%, transparent);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
